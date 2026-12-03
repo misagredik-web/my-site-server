@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3658a8">
+<title>Рисуй и угадывай</title>
+<style>
+:root{--blue:#3557a4;--blue2:#274487;--green:#54d638;--ink:#25304a;--muted:#75809a;--paper:#fff;--line:#e4e9f2;--bg:#edf2fc}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(#bacbf1 1.5px,transparent 1.5px) 0 0/24px 24px,#eaf0fc;color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{border:0;cursor:pointer;font-weight:750;border-radius:10px;padding:11px 16px;transition:transform .12s,filter .12s}button:hover{filter:brightness(1.04)}button:active{transform:translateY(2px)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8eb6ff;outline-offset:2px}.primary{background:var(--green);color:white;box-shadow:0 4px 0 #36a923}.secondary{background:#e8efff;color:#294a96}.quiet{background:#eef1f7;color:#48546e}.danger{background:#ffe9e8;color:#b83838}.wrap{width:min(1120px,calc(100% - 28px));margin:auto;padding:20px 0 40px}.brand{display:flex;align-items:center;justify-content:center;gap:12px;color:#fff;text-shadow:0 3px 0 #243d7c;margin:0 auto 18px;font-size:clamp(25px,5vw,39px);font-weight:950;letter-spacing:.03em}.brandmark{display:grid;place-items:center;background:#fff;color:var(--blue);text-shadow:none;width:48px;height:48px;border-radius:15px;box-shadow:0 5px 0 #243d7c;font-size:27px;transform:rotate(-5deg)}.card{background:var(--paper);border:1px solid #fff;border-radius:18px;box-shadow:0 12px 32px #263e741c;padding:22px}.home{max-width:510px;margin:6vh auto 0;text-align:center}.home h1{font-size:25px;margin:0 0 7px}.sub{color:var(--muted);margin:0 0 20px}.field{width:100%;border:2px solid var(--line);border-radius:10px;padding:12px 14px;background:white;color:var(--ink);margin:0 0 11px}.row{display:flex;gap:9px}.row>*{min-width:0}.row .field{margin:0}.joinrow .field{flex:1;text-transform:uppercase}.separator{display:flex;align-items:center;gap:12px;color:#97a0b3;font-size:12px;font-weight:800;margin:18px 0}.separator:before,.separator:after{content:"";height:1px;background:var(--line);flex:1}.note{font-size:13px;color:var(--muted);margin-top:17px}.screen{display:none}.screen.active{display:block}.lobby{max-width:650px;margin:auto}.lobby h2{margin:0 0 6px}.codebox{padding:16px;border:2px dashed #9bb7f3;background:#f1f5ff;border-radius:14px;text-align:center;margin:16px 0}.roomcode{font-size:34px;letter-spacing:8px;font-weight:950;color:#294a96;margin:3px 0 11px}.players{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin:14px 0}.playerchip{border:1px solid var(--line);border-radius:11px;padding:11px;background:#fafbff;display:flex;align-items:center;gap:9px;font-weight:750}.avatar{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#e8efff;font-size:19px}.settings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.settings label{font-size:13px;font-weight:750;color:#65708a}.settings select{display:block;width:100%;margin-top:5px;border:2px solid var(--line);border-radius:9px;padding:10px;background:white;color:var(--ink)}.gamebar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:13px}.pill{padding:8px 12px;background:#f0f3fa;border-radius:11px;font-weight:800}.timer{color:#294a96;min-width:62px;text-align:center}.worddisplay{font-weight:950;letter-spacing:5px;font-size:clamp(20px,4vw,30px);text-align:center;flex:1}.layout{display:grid;grid-template-columns:180px minmax(0,1fr) 250px;gap:12px}.panel{background:#f8faff;border:1px solid var(--line);border-radius:13px;padding:12px;min-width:0}.panel h3{margin:0 0 10px;font-size:15px}.scorelist{display:flex;flex-direction:column;gap:7px}.scoreitem{display:flex;justify-content:space-between;gap:6px;padding:8px;border-radius:9px;background:white;border:1px solid #edf0f6;font-weight:700;font-size:14px}.scoreitem.active{background:#eaf1ff;border-color:#a9c2f6}.boardwrap{min-width:0}.canvasbox{background:#fff;border:2px solid #dfe5f0;border-radius:13px;overflow:hidden}.canvasbox canvas{display:block;width:100%;height:auto;aspect-ratio:3/2;touch-action:none;cursor:crosshair}.canvasbox canvas.locked{cursor:not-allowed}.toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:9px 2px}.toolbar input[type=color]{height:38px;width:42px;border:0;padding:2px;background:white;border-radius:8px;cursor:pointer}.toolbar input[type=range]{width:90px;accent-color:var(--blue)}.toolbtn{background:#edf1f8;color:#35415c;padding:8px 10px}.toolbtn.selected{box-shadow:inset 0 0 0 2px var(--blue);background:#e5edff}.toolbar .spacer{flex:1}.caption{font-size:12px;color:var(--muted)}.chatpanel{display:flex;flex-direction:column;min-height:420px}.chatlog{height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:4px 1px 10px}.message{font-size:13px;padding:7px 8px;border-radius:8px;background:#fff;overflow-wrap:anywhere}.message.system{color:#2c8a47;background:#edfaef;font-weight:750}.message.notice{color:#315ab0;background:#edf3ff;font-weight:750}.message.correct{color:#218447;background:#e9faed;font-weight:850}.message .name{font-weight:850}.chatform{display:flex;gap:6px;margin-top:auto}.chatform input{flex:1;min-width:0;margin:0;padding:9px;border:1px solid var(--line);border-radius:9px}.chatform button{padding:8px 12px}.overlay{position:fixed;inset:0;z-index:5;display:none;place-items:center;padding:16px;background:#14234db8}.overlay.open{display:grid}.modal{width:min(440px,100%);background:white;border-radius:18px;padding:24px;text-align:center;box-shadow:0 18px 50px #0003}.modal h2{margin:0 0 6px}.choices{display:grid;gap:9px;margin-top:18px}.choice{background:#edf3ff;color:#294a96;border:2px solid transparent}.choice:hover{border-color:#90ace9}.endlist{text-align:left;margin:16px 0}.endrow{padding:9px 10px;border-bottom:1px solid var(--line);font-weight:750}.footer{text-align:center;color:#fff9;font-size:12px;margin-top:14px}.hidden{display:none!important}@media(max-width:850px){.layout{grid-template-columns:1fr 1fr}.boardwrap{grid-column:1/-1;grid-row:1}.layout .playerspanel{grid-column:1}.chatpanel{grid-column:2;min-height:300px}.chatlog{height:220px}}@media(max-width:560px){.wrap{width:calc(100% - 18px);padding-top:12px}.card{padding:15px;border-radius:15px}.brand{margin-bottom:13px}.brandmark{width:40px;height:40px}.home{margin-top:5vh}.settings{grid-template-columns:1fr}.layout{grid-template-columns:1fr}.boardwrap,.layout .playerspanel,.chatpanel{grid-column:auto;grid-row:auto}.chatpanel{min-height:270px}.chatlog{height:170px}.gamebar{justify-content:center}.worddisplay{order:3;flex-basis:100%}.toolbar{gap:6px}.toolbar input[type=range]{width:65px}.caption{display:none}.row.mobile-stack{flex-direction:column}.roomcode{font-size:30px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand"><span class="brandmark" aria-hidden="true">✎</span><span>РИСУЙ И УГАДЫВАЙ</span></div>
+
+  <section id="home" class="screen active card home" aria-label="Главное меню">
+    <h1>Игра для компании</h1><p class="sub">Один рисует — остальные угадывают. Играйте онлайн!</p>
+    <input id="nick" class="field" maxlength="16" placeholder="Ваше имя" autocomplete="nickname" aria-label="Ваше имя">
+    <button class="primary" style="width:100%" id="createBtn">＋ Создать игру</button>
+    <div class="separator">ИЛИ ПОДКЛЮЧИТЬСЯ</div>
+    <div class="row joinrow">
+      <input id="roomInput" class="field" maxlength="5" placeholder="КОД" aria-label="Код комнаты">
+      <button class="secondary" id="joinBtn">Войти</button>
+    </div>
+    <p id="homeError" class="note" role="status">Введите имя, создайте комнату или присоединитесь по коду.</p>
+  </section>
+
+  <section id="lobby" class="screen card lobby" aria-label="Лобби">
+    <h2>Комната готова</h2><p class="sub">Пригласите друзей — отправьте им код.</p>
+    <div class="codebox">
+      <div>Код комнаты</div>
+      <div class="roomcode" id="roomCode">-----</div>
+      <button class="secondary" id="copyBtn">▣ Скопировать код</button>
+    </div>
+    <h3>Игроки (<span id="playerCount">0</span>/8)</h3>
+    <div id="lobbyPlayers" class="players"></div>
+    <div class="settings" id="settingsPanel">
+      <label>Время на рисунок
+        <select id="roundTime">
+          <option value="45">45 секунд</option>
+          <option value="60" selected>60 секунд</option>
+          <option value="80">80 секунд</option>
+        </select>
+      </label>
+      <label>Круги игры
+        <select id="roundCount">
+          <option value="1">1 круг</option>
+          <option value="2" selected>2 круга</option>
+          <option value="3">3 круга</option>
+        </select>
+      </label>
+    </div>
+    <p class="note" id="waitingNote">Ожидаем подключения игроков…</p>
+    <div class="row mobile-stack">
+      <button class="primary" id="startBtn" style="flex:1" disabled>▶ Начать игру</button>
+      <button class="quiet" id="backBtn">← Выйти</button>
+    </div>
+  </section>
+
+  <section id="game" class="screen card" aria-label="Игровое поле">
+    <div class="gamebar">
+      <div class="pill timer">⏱ <span id="timer">60</span></div>
+      <div class="pill" id="roundLabel">Круг 1/2</div>
+      <div class="worddisplay" id="wordDisplay">_ _ _ _</div>
+      <button class="secondary" id="gameCodeBtn">Код: <span id="gameCode"></span></button>
+    </div>
+    <div class="layout">
+      <aside class="panel playerspanel"><h3>Игроки</h3><div id="gamePlayers" class="scorelist"></div></aside>
+      <section class="boardwrap">
+        <div class="canvasbox"><canvas id="board" width="900" height="600" aria-label="Холст для рисования"></canvas></div>
+        <div class="toolbar" id="toolbar">
+          <input id="color" type="color" value="#252525" aria-label="Цвет кисти" title="Цвет">
+          <button class="toolbtn selected" data-tool="brush" title="Кисть">✎</button>
+          <button class="toolbtn" data-tool="eraser" title="Ластик">⌫</button>
+          <span class="caption">Размер</span>
+          <input id="size" type="range" min="2" max="36" value="7" aria-label="Размер кисти">
+          <span class="spacer"></span>
+          <button class="toolbtn" id="undoBtn" title="Отменить">↶</button>
+          <button class="toolbtn" id="clearBtn" title="Очистить">Очистить</button>
+        </div>
+      </section>
+      <aside class="panel chatpanel">
+        <h3>Чат и ответы</h3>
+        <div id="chatLog" class="chatlog" aria-live="polite"></div>
+        <form id="chatForm" class="chatform">
+          <input id="chatInput" maxlength="120" placeholder="Введите ответ…" autocomplete="off">
+          <button class="primary">➤</button>
+        </form>
+      </aside>
+    </div>
+  </section>
+  <div class="footer">Онлайн-игра · играйте с друзьями по коду комнаты</div>
+</main>
+
+<div id="overlay" class="overlay" role="dialog" aria-modal="true"><div class="modal" id="modal"></div></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const socket = io();
+  const canvas = $('board');
+  const ctx = canvas.getContext('2d');
+
+  let myId = null;
+  let roomState = null;
+  let currentWord = '';
+  let lastState = '';
+  let localStrokes = [];
+  let currentStroke = null;
+  let drawing = false;
+  let last = null;
+  let tool = 'brush';
+  let remoteStroke = null;
+  let remoteLast = null;
+
+  const safe = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const show = id => ['home','lobby','game'].forEach(x => $(x).classList.toggle('active', x === id));
+
+  function clearBoard() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+  function drawStroke(s) {
+    if (!s || !s.points || s.points.length < 1) return;
+    ctx.beginPath();
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.lineWidth = s.size; ctx.strokeStyle = s.color;
+    ctx.moveTo(s.points[0].x, s.points[0].y);
+    if (s.points.length === 1) ctx.lineTo(s.points[0].x + .1, s.points[0].y + .1);
+    else s.points.slice(1).forEach(p => ctx.lineTo(p.x, p.y));
+    ctx.stroke();
+  }
+  function redrawAll(arr) { clearBoard(); arr.forEach(drawStroke); }
+  function point(e) {
+    const r = canvas.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * canvas.width / r.width,
+             y: (e.clientY - r.top ) * canvas.height / r.height };
+  }
+  const canDraw = () => roomState && roomState.state === 'drawing' && roomState.drawerId === myId;
+
+  canvas.addEventListener('pointerdown', e => {
+    if (!canDraw()) return;
+    e.preventDefault();
+    canvas.setPointerCapture(e.pointerId);
+    drawing = true; last = point(e);
+    const size = Number($('size').value) * (canvas.width / canvas.getBoundingClientRect().width);
+    currentStroke = { color: tool === 'eraser' ? '#fff' : $('color').value, size, points: [last] };
+    localStrokes.push(currentStroke);
+    drawStroke(currentStroke);
+    socket.emit('strokeStart', { color: currentStroke.color, size: currentStroke.size, point: last });
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!drawing || !currentStroke) return;
+    const p = point(e);
+    currentStroke.points.push(p);
+    drawStroke({ color: currentStroke.color, size: currentStroke.size, points: [last, p] });
+    last = p;
+    socket.emit('strokePoint', p);
+  });
+  function stopDraw() {
+    if (!drawing) return;
+    drawing = false; currentStroke = null;
+    socket.emit('strokeEnd');
+  }
+  canvas.addEventListener('pointerup', stopDraw);
+  canvas.addEventListener('pointercancel', stopDraw);
+
+  socket.on('strokeStart', ({ color, size, point }) => {
+    remoteStroke = { color, size, points: [point] };
+    remoteLast = point;
+    drawStroke(remoteStroke);
+  });
+  socket.on('strokePoint', p => {
+    if (!remoteStroke) return;
+    remoteStroke.points.push(p);
+    drawStroke({ color: remoteStroke.color, size: remoteStroke.size, points: [remoteLast, p] });
+    remoteLast = p;
+  });
+  socket.on('strokeEnd', () => { remoteStroke = null; remoteLast = null; });
+  socket.on('redraw', strokes => {
+    localStrokes = strokes.map(s => ({ ...s, points: [...s.points] }));
+    redrawAll(localStrokes);
+  });
+  socket.on('clearBoard', () => { localStrokes = []; clearBoard(); });
+  socket.on('resetGame', () => { localStrokes = []; clearBoard(); $('chatLog').innerHTML = ''; });
+
+  $('toolbar').addEventListener('click', e => {
+    const b = e.target.closest('[data-tool]'); if (!b) return;
+    tool = b.dataset.tool;
+    document.querySelectorAll('[data-tool]').forEach(x => x.classList.toggle('selected', x === b));
+  });
+  $('undoBtn').onclick = () => { if (canDraw()) socket.emit('undo'); };
+  $('clearBtn').onclick = () => { if (canDraw()) socket.emit('clear'); };
+
+  function addMessage({ name, text, type }) {
+    const el = document.createElement('div');
+    el.className = 'message ' + (type || '');
+    if (name) {
+      const b = document.createElement('span');
+      b.className = 'name'; b.textContent = name + ': ';
+      el.append(b);
+    }
+    el.append(document.createTextNode(text));
+    $('chatLog').append(el);
+    $('chatLog').scrollTop = $('chatLog').scrollHeight;
+  }
+  socket.on('chat', addMessage);
+  $('chatForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const inp = $('chatInput');
+    const txt = inp.value.trim(); if (!txt) return;
+    inp.value = '';
+    socket.emit('guess', { text: txt });
+  });
+
+  socket.on('connect', () => { myId = socket.id; });
+  socket.on('disconnect', () => {
+    if (roomState) { alert('Соединение с сервером потеряно. Страница будет перезагружена.'); location.reload(); }
+  });
+  socket.on('error', msg => alert(msg));
+
+  socket.on('roomState', s => {
+    if (!s) return;
+    if (s.state === 'choosing' && lastState !== 'choosing') currentWord = '';
+    if (s.state === 'lobby' || s.state === 'ended') currentWord = '';
+    if (s.state === 'lobby') $('overlay').classList.remove('open');
+    lastState = s.state;
+    roomState = s;
+    render();
+  });
+
+  socket.on('chooseWord', ({ options }) => {
+    const modal = $('modal');
+    modal.innerHTML = '<h2>Выберите слово</h2><p class="sub">Вы рисуете в этом раунде</p><div class="choices"></div>';
+    options.forEach(w => {
+      const b = document.createElement('button');
+      b.className = 'choice';
+      b.textContent = `${w} · ${w.length} букв`;
+      b.onclick = () => {
+        currentWord = w;
+        socket.emit('wordChosen', { word: w });
+        $('overlay').classList.remove('open');
+      };
+      modal.querySelector('.choices').append(b);
+    });
+    $('overlay').classList.add('open');
+  });
+
+  socket.on('timer', ({ timeLeft }) => { $('timer').textContent = timeLeft; });
+  socket.on('turnEnded', ({ word }) => {
+    if (word) addMessage({ type:'notice', text:`Раунд окончен. Слово: ${word}` });
+    else addMessage({ type:'notice', text:'Раунд окончен' });
+    currentWord = '';
+  });
+
+  socket.on('gameEnded', ({ scores }) => {
+    const isHost = roomState && roomState.hostId === myId;
+    const modal = $('modal');
+    modal.innerHTML =
+      '<h2>🏆 Игра окончена</h2><p class="sub">Отличная игра!</p>' +
+      '<div class="endlist">' +
+      scores.map((p, i) =>
+        `<div class="endrow">${i===0?'🥇':i===1?'🥈':i===2?'🥉':'&nbsp;&nbsp;&nbsp;'} ${safe(p.name)} <span style="float:right">${p.score} очков</span></div>`
+      ).join('') +
+      '</div><div class="row">' +
+      (isHost
+        ? '<button id="againBtn" class="primary" style="flex:1">Сыграть ещё</button>'
+        : '<p class="sub" style="flex:1;margin:0;text-align:center">Ждём хоста…</p>') +
+      '<button id="menuBtn" class="quiet">В меню</button></div>';
+    $('overlay').classList.add('open');
+    const againBtn = document.getElementById('againBtn');
+    if (againBtn) againBtn.onclick = () => { socket.emit('playAgain'); $('overlay').classList.remove('open'); };
+    document.getElementById('menuBtn').onclick = () => {
+      socket.emit('leaveRoom');
+      $('overlay').classList.remove('open');
+      roomState = null; show('home');
+    };
+  });
+
+  $('createBtn').onclick = () => {
+    const name = $('nick').value.trim();
+    if (!name) return $('homeError').textContent = 'Введите имя';
+    socket.emit('createRoom', { name }, res => {
+      if (!res.ok) return $('homeError').textContent = res.error || 'Ошибка';
+    });
+  };
+  $('joinBtn').onclick = () => {
+    const code = $('roomInput').value.trim().toUpperCase();
+    const name = $('nick').value.trim();
+    if (!code) return $('homeError').textContent = 'Введите код';
+    if (!name) return $('homeError').textContent = 'Введите имя';
+    socket.emit('joinRoom', { code, name }, res => {
+      if (!res.ok) return $('homeError').textContent = res.error || 'Ошибка';
+    });
+  };
+  $('backBtn').onclick = () => {
+    socket.emit('leaveRoom');
+    roomState = null;
+    $('overlay').classList.remove('open');
+    show('home');
+  };
+
+  function pushSettings() {
+    if (!roomState || roomState.hostId !== myId) return;
+    socket.emit('updateSettings', { roundTime: $('roundTime').value, rounds: $('roundCount').value });
+  }
+  $('roundTime').onchange = pushSettings;
+  $('roundCount').onchange = pushSettings;
+  $('startBtn').onclick = () => socket.emit('startGame');
+
+  function copyCode() {
+    const code = (roomState && roomState.code) || '';
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(code)
+        .then(() => alert('Код скопирован: ' + code))
+        .catch(() => prompt('Скопируйте код:', code));
+    } else prompt('Скопируйте код:', code);
+  }
+  $('copyBtn').onclick = copyCode;
+  $('gameCodeBtn').onclick = copyCode;
+
+  function render() {
+    const s = roomState;
+    if (!s) return;
+
+    if (s.state === 'lobby') {
+      show('lobby');
+      $('roomCode').textContent = s.code;
+      $('gameCode').textContent = s.code;
+      $('playerCount').textContent = s.players.length;
+      $('lobbyPlayers').innerHTML = s.players.map(p =>
+        `<div class="playerchip"><span class="avatar">${p.avatar}</span><span>${safe(p.name)}</span>${p.id === s.hostId ? ' <small style="color:#97a0b3">(хост)</small>' : ''}</div>`
+      ).join('');
+      const isHost = s.hostId === myId;
+      $('settingsPanel').style.display = isHost ? '' : 'none';
+      $('startBtn').style.display = isHost ? '' : 'none';
+      $('startBtn').disabled = s.players.length < 2;
+      $('waitingNote').textContent = isHost
+        ? (s.players.length < 2 ? 'Нужно минимум 2 игрока' : 'Все готовы — можно начинать!')
+        : 'Ожидаем, когда хост начнёт игру…';
+      $('roundTime').value = s.settings.roundTime;
+      $('roundCount').value = s.settings.rounds;
+      canvas.classList.add('locked');
+      return;
+    }
+
+    show('game');
+    canvas.classList.toggle('locked', !canDraw());
+    $('gameCode').textContent = s.code;
+    $('roundLabel').textContent = `Круг ${s.round}/${s.totalRounds}`;
+    $('timer').textContent = s.timeLeft;
+
+    const isDrawer = s.drawerId === myId;
+    const drawerPlayer = s.players.find(p => p.id === s.drawerId);
+
+    if (s.state === 'choosing') {
+      $('wordDisplay').textContent = isDrawer
+        ? 'Выбираете слово…'
+        : `${drawerPlayer ? drawerPlayer.name : '?'} выбирает слово…`;
+    } else if (s.state === 'drawing') {
+      $('wordDisplay').textContent = isDrawer ? currentWord : s.maskedWord;
+    } else if (s.state === 'turnEnd') {
+      $('wordDisplay').textContent = s.maskedWord;
+    } else {
+      $('wordDisplay').textContent = '';
+    }
+
+    $('gamePlayers').innerHTML = s.players.map(p => {
+      const active = p.id === s.drawerId && s.state !== 'ended';
+      const guessed = s.hasGuessed && s.hasGuessed.includes(p.id);
+      return `<div class="scoreitem ${active ? 'active' : ''}">
+        <span>${p.avatar} ${safe(p.name)}${active ? ' ✎' : (guessed ? ' ✓' : '')}</span>
+        <span>${p.score}</span></div>`;
+    }).join('');
+  }
+
+  clearBoard();
+})();
+</script>
+</body>
+</html>
